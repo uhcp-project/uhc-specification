@@ -1,0 +1,14 @@
+{
+  "name": "uhc-specification-pages",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@mdit/plugin-katex": "1.2.1",
+    "beautiful-mermaid": "1.1.3",
+    "katex": "0.19.1",
+    "markdown-it": "15.0.3"
+  }
+}
