@@ -12,9 +12,13 @@
 
 > Universal Human Cognition Project (UHCP). (2026). *Universal Human Cognition (UHC) – Theoretical and Mathematical Specification* (Version 0.1). CC BY-SA 4.0.
 
-A child sees their father's face and hears “Papa.” Later, the face alone may evoke the sound. The child may repeat the word silently or say it aloud and hear their father's reply. The model asks how these different outcomes could arise from the same process of **recombination → response → integration → feedback**.
+A child may forget the painful experience of touching a hot stove. Even the direct association between the stove and pain may disappear. How can the child still recognize the danger?
 
-A directed network of a single type of neuron processes information and learns continuously. It fully integrates the response it generates internally. At the interface that follows, an adapter can read the response and then set selected activity bits for the next processing step. The neural structure can continue to change even when no outward action occurs.
+Later, the child learns that the stove provides the heat needed for cooking and feels how much it hurts when the bathwater is too hot. By linking these experiences, the child can recognize the danger again and hold back their hand. Even a child who has never touched a hot stove can draw the same conclusion. This illustrates the hypothesis that **the neural structure itself is the network's memory**.
+
+The model asks how these different outcomes could arise from the same process of **recombination → response → integration → feedback**.
+
+The network consists of a single type of neuron. Signals travel along directed connections. As the network continuously processes information, it also learns from its own responses. Each internal response is fully integrated. Only after integration can the adapter – the network's interface with its environment – read out the response and then pass new signals to selected neurons. The expectation of pain alone could thus change the neural structure even if the child never moves their hand.
 
 **Contents**
 
@@ -30,23 +34,29 @@ A directed network of a single type of neuron processes information and learns c
 
 ## 1. The intuitive model
 
-A face, a remembered voice and a response the network has just produced can all use the same neural pathways. The meaning of information depends on the associations formed over the course of individual development.
+The sight of a stove, the idea of heat and a response the network has just produced can all use the same neural pathways. The meaning of information depends on the associations formed over the course of individual development.
 
-**Recombination and response.** Seeing the father activates some of the pathways linking his face, his voice and earlier encounters. Their interaction produces a new pattern of activity. This is the neural response. It may contain elements of the familiar sound of the word.
+**Recombination and response.** When the child sees a pot of boiling water on the stove, the idea of heat may link the child's experiences of cooking and bathing. Current activity interacts with learned connections to produce a new pattern of activity. This neural response may already include the expectation that touching the stove would hurt.
 
-**Integration.** Through the learning rules, the transition changes the conditions for the next processing step. The working hypothesis identifies an experience with the trace left by this transition. Two networks with different histories may acquire different experiences from the same encounter. If a new sound arrives in the meantime, the adapter can buffer it until integration is complete. If a familiar voice and the image of a particular place become active together for the first time in the response, this combination alone can initiate a connection. A later stimulus can displace the active image. The learning update already applied still stands.
+**Integration.** The network learns as it moves from its current pattern of activity to its own response. If the image of the stove and the expectation of pain become active together for the first time in that response, connections may form between the neurons involved. A direct association can thus form without the child touching the stove. The working hypothesis identifies an experience with the trace such a transition leaves in the network. The same sight can leave different traces in two networks with different histories. The network fully integrates its response before it processes that response again or new inputs take effect. If someone takes the pot off the stove in the meantime, the adapter can buffer the new image data until integration is complete. The new impression can displace the current image without undoing what the network has just learned.
 
-**Feedback.** When the internally evoked sound brings an encounter to mind, the network processes its own response again. It does so using the structure already updated by integration. Even a response that received little attention at first may later regain influence through surviving connections.
+**Feedback.** The pot is gone, but the stove may still be hot. If the network returns to the expectation of pain, it processes its own response again using the structure already updated by integration. The child may now think of waiting for the stove to cool. Even a response that received little attention at first may later regain influence through surviving connections.
 
 ```mermaid
 flowchart TD
-    X["Current activity, such as a face and a remembered voice"] --> K["Recombine using weights and biases"]
+    X["Current activity at the sight of the stove"] --> C["The stove heats water for cooking"]
+    X --> B["Bathwater hurts when it is too hot"]
+    C --> K["Recombine using weights and biases"]
+    B --> K
     K --> R["Sample a new internal response"]
-    R --> I["Integrate coactivity at the start and in the response, and the directed transition"]
+    R --> H["Touching the stove might hurt"]
+    H --> I["Integrate coactivity at the start and in the response, and the directed transition"]
     I --> U["Check contact formation and complete any scheduled pruning and population changes"]
     U --> A["Read the integrated response if output is due"]
     A --> E["Then write any external bits due"]
-    E -->|a surviving return path may evoke the word again| X
+    E --> F["Selective feedback"]
+    F -->|Reprocess the integrated response| X
+    F -.->|Expectation of pain| D["The child may think of letting the stove cool"]
 ```
 
 ### When would one's own response constitute subjective experience?
@@ -672,7 +682,7 @@ For signal transmission alone it suffices to sum the outgoing edges of currently
 
 The following properties are **empirically unconfirmed hypotheses for this network**. Each concerns the link between a specified rule and a possible capability. A change to a connection is measurable. Evidence that it carries a memory might come from a partial cue making an earlier experience useful in a new context. Subjective experience also involves a philosophical interpretation.
 
-[Perception and memory](#perception) · [Personality and attention](#personality) · [Consciousness and self-reference](#consciousness) · [Volition and action](#volition) · [Knowledge and time](#knowledge) · [Language and culture](#culture) · [Properties of the whole system](#whole-system)
+[Perception and memory](#perception) · [Personality and attention](#personality) · [Consciousness and self-reference](#consciousness) · [Volition and action](#volition) · [Knowledge and time](#knowledge) · [Language and culture](#culture) · [Properties of the whole system](#whole-system) · [Information compression](#information-compression)
 
 <a name="perception"></a>
 
@@ -1013,6 +1023,30 @@ flowchart LR
 
 **Lifelong individual development.** Every internal and external experience can alter the conditions under which the next experience is processed. Actions selected or randomly triggered by the network also change which stimuli it encounters later. The rules apply throughout operation. Long-term studies with changing tasks must test whether the system can acquire new knowledge while retaining earlier knowledge.
 
+<a name="information-compression"></a>
+
+### 8.8 Information compression
+
+The child in the [stove example in Chapter 1](#intuition) may have forgotten the pot's color or when the bathwater was too hot, yet still judge whether the stove is too hot to touch after cooking. Experiences with stoves, hot water and other heat sources might give rise to a shared expectation.
+
+**Excessive heat → pain and injury**
+
+The arrow indicates a possible outcome. The risk depends in part on temperature and duration of contact.
+
+**How experiences might become compressed.** Different experiences can evoke overlapping patterns of neural activity. If heat and expected pain repeatedly become active together, Hebbian learning can strengthen the same connections during integration. A shared path could then evoke the expectation of pain across many situations.
+
+Global inhibition applies the same decrement to every edge present at the start of the tick. Repeated strengthening may offset it more readily for frequently used connections. Rarely reactivated edges may lose excitatory influence and become inhibitory if their weights turn negative. The more negative the weight, the more likely deletion becomes at a pruning check. Incidental features can also be reinforced because the rules do not assess their relevance to the task.
+
+A fundamental hypothesis of UHC is that **the neural structure itself is the network's memory**. Experiences might be compressed directly in the continually changing connectivity $`M`$ and weights $`W`$. The same structure processes new inputs and the network's own responses after integration. The model provides no dedicated compression algorithm, additional module or separate store.
+
+**Functional information compression** would mean that the network can reconstruct fewer details yet still uses the shared relationship. The child might distinguish hot burners from cool ones without recalling a single original episode. This ability to [retain knowledge despite forgetting](#perception) illustrates *semantic memory*. Losing the distinction as well would suggest simple information loss.
+
+**Abstraction and transfer.** The same pattern might support several abilities described in [Section 8.5](#knowledge). Recognizing the relationship between heat and pain across different objects illustrates *abstraction*. Grouping objects by the danger of touching them would be *category formation*. Linking this pattern to the word “hot” and to actions such as heating food or letting it cool could support *concept formation*. Recognizing when it would be dangerous to touch an unfamiliar clothes iron would suggest *generalization*.
+
+**Recombining knowledge.** The network might recombine abstracted relationships without reconstructing entire episodes. A child who knows that metal conducts heat well might infer that the metal handle of a hot pot could also be too hot to touch. This would illustrate *logical inference*. The child's first design for a double-walled cup that uses an insulating layer of air to protect the hands could illustrate *creativity*. The soundness of the inference, the novelty of the design and its suitability would each require testing.
+
+The emergence of information compression remains an **empirically unconfirmed hypothesis**. The mathematical rules guarantee neither the retention of task-relevant relationships nor their transfer to new situations.
+
 <a name="evaluation"></a>
 
 ## 9. Open decisions and experimental evaluation
@@ -1115,6 +1149,7 @@ For an existing edge A → B the transition $`10\to01`$ must yield the same dire
 | Does preparation without action support later choice? | With equal input and continuous readout, test whether different learned actions, anticipated consequences or word sequences can be identified internally during neutral ticks. Interrupt one path only during preparation in comparison runs. A specific change in later choice or utterance would be more informative than prolonged silence. |
 | Can an error be resolved? | First present A → B, then consistently present A → C. Test predictions and behavior on held-out examples. A condition with purely internal repetition shows when reprocessing favors self-confirmation. |
 | Does knowledge survive loss of the episode? | In a controlled comparison remove the direct stove-to-pain connection. Then test familiar and novel heat sources. Add a comparison that also interrupts the indirect path through heat. This separates local edge loss from functional loss of knowledge. |
+| Does the network compress experiences into usable knowledge? | Present many simulated heat sources both hot and cool. Vary colors and locations independently of temperature. First test recall of scene details and recognition of danger. After further experiences, check which episode-specific connections have disappeared and which details can still be recalled. For familiar and novel objects, measure hits when hot and false alarms after cooling separately. Declining detail recall with preserved discrimination would support [information compression](#information-compression). Evaluate transfer to novel objects separately. Test whether briefly disrupting the same path impairs discrimination across several heat sources more than an equally strong disruption outside that path. |
 | Do temporal understanding, reasoning and creativity emerge? | Present new combinations of known events, reversed orders and altered intervals. Then ask for predictions of unseen sequences or solutions requiring new combinations. Assess novelty, accuracy and suitability separately. |
 | Do personality, will and planning emerge? | Let copies of the same initial network develop in different environments. Test stable preferences in a shared situation. Block a habitual route and observe whether the network finds alternative actions toward the same goal. |
 | Can networks transmit knowledge socially? | Let identically initialized young networks develop in human, purely digital or mixed social settings. Test signals and transferred skills on new tasks. A further generation without the original teacher separates short-term imitation from lasting tradition. |

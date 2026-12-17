@@ -12,9 +12,13 @@
 
 > Universal Human Cognition Project (UHCP). (2026). *Universal Human Cognition (UHC) – Theoretische und mathematische Spezifikation* (Version 0.1). CC BY-SA 4.0.
 
-Ein Kind sieht das Gesicht seines Vaters und hört „Papa“. Später kann das Gesicht allein den Klang wieder hervorrufen. Das Kind kann das Wort innerlich wiederholen oder es aussprechen und die Antwort des Vaters hören. Das Modell fragt, wie solche unterschiedlichen Verläufe aus demselben Vorgang entstehen könnten. Sein Ablauf ist **Rekombination → Reaktion → Integration → Rückkopplung**.
+Ein Kind kann die schmerzhafte Berührung einer heißen Herdplatte vergessen. Selbst die direkte Verbindung zwischen Herdplatte und Schmerz kann verschwinden. Wie kann es die Gefahr trotzdem erkennen?
 
-Ein gerichtetes Netz aus einem einzigen Neuronentyp verarbeitet und lernt fortlaufend. Die intern entstandene Reaktion wird vollständig integriert. An der anschließenden Schnittstelle kann der Adapter die Reaktion auslesen und danach ausgewählte Aktivitätsbits für die nächste Verarbeitung setzen. Auch wenn dabei keine äußere Handlung erfolgt, kann sich die neuronale Struktur weiter verändern.
+Später lernt das Kind, dass die Herdplatte die nötige Hitze zum Kochen liefert. Beim Baden spürt es, wie weh zu heißes Wasser tut. Verknüpft es beide Erfahrungen, kann es die Gefahr erneut erkennen und die Hand zurückhalten. Diesen Schluss kann auch ein Kind ziehen, das noch nie eine heiße Herdplatte berührt hat. Das veranschaulicht die Hypothese, dass **die neuronale Struktur selbst das Gedächtnis des Netzwerks ist**.
+
+Das Modell fragt, wie solche unterschiedlichen Verläufe aus demselben Vorgang entstehen könnten. Sein Ablauf ist **Rekombination → Reaktion → Integration → Rückkopplung**.
+
+Das Netzwerk besteht aus Neuronen eines einzigen Typs, die Signale über gerichtete Verbindungen weitergeben. Es verarbeitet fortlaufend Informationen und lernt dabei auch aus seinen eigenen Reaktionen. Jede interne Reaktion wird zunächst vollständig integriert. Erst nach der Integration kann der Adapter – die Schnittstelle zur Umwelt – die Reaktion auslesen und anschließend neue Signale an ausgewählte Neuronen weitergeben. So könnte schon die Erwartung von Schmerz die neuronale Struktur verändern, selbst wenn das Kind die Hand nicht bewegt.
 
 **Inhalt**
 
@@ -30,23 +34,29 @@ Ein gerichtetes Netz aus einem einzigen Neuronentyp verarbeitet und lernt fortla
 
 ## 1. Das intuitive Modell
 
-Ein Gesicht, eine erinnerte Stimme oder die eigene eben entstandene Reaktion können dieselben neuronalen Wege nutzen. Welche Bedeutung eine Information erhält, hängt davon ab, womit sie über die individuelle Entwicklung verbunden wurde.
+Der Anblick einer Herdplatte, die Vorstellung von Hitze und die eigene eben entstandene Reaktion können dieselben neuronalen Wege nutzen. Welche Bedeutung eine Information erhält, hängt davon ab, womit sie über die individuelle Entwicklung verbunden wurde.
 
-**Rekombination und Reaktion.** Beim Anblick des Vaters werden manche der Wege wirksam, über die Gesicht, Stimme und frühere Situationen miteinander verbunden sind. Aus ihrem Zusammenwirken entsteht eine neue Aktivität. Diese ist die neuronale Reaktion. Sie kann beispielsweise Anteile des vertrauten Wortklangs enthalten.
+**Rekombination und Reaktion.** Sieht das Kind einen Topf mit kochendem Wasser auf der Herdplatte, kann die Vorstellung von Hitze die Erfahrungen vom Kochen und Baden miteinander verbinden. Aus dem Zusammenspiel der gegenwärtigen Aktivität mit den erlernten Verbindungen entsteht ein neues Aktivitätsmuster. Diese neuronale Reaktion kann bereits die Erwartung enthalten, dass eine Berührung der Platte wehtun würde.
 
-**Integration.** Der erlebte Übergang verändert über die Lernregeln die Bedingungen der nächsten Verarbeitung. Eine Erfahrung ist nach der Arbeitshypothese die verbleibende Spur dieses Übergangs. Je nach Vorgeschichte können zwei Netze aus derselben Begegnung unterschiedliche Erfahrungen bilden. Auch wenn währenddessen ein neuer Laut eintrifft, kann der Adapter ihn bis zum Abschluss der Integration puffern. Werden in der Reaktion erstmals eine vertraute Stimme und die Vorstellung eines bestimmten Orts gemeinsam aktiv, kann schon diese Kombination eine Verbindung anbahnen. Ein späterer Reiz kann die aktive Vorstellung verdrängen. Die bereits angewandte Lernregel bleibt wirksam.
+**Integration.** Das Netz lernt aus dem Übergang von der bisherigen Aktivität zur eigenen Reaktion. Werden in dieser Reaktion erstmals die Vorstellung der Herdplatte und die Erwartung von Schmerz gemeinsam aktiv, können sich zwischen den beteiligten Neuronen Verbindungen bilden. So kann eine direkte Assoziation entstehen, ohne dass das Kind die Platte berührt. Die Spur, die ein solcher Übergang im Netz hinterlässt, ist nach der Arbeitshypothese eine Erfahrung. Je nach Vorgeschichte kann derselbe Anblick in zwei Netzen unterschiedliche Spuren hinterlassen. Das Netz integriert die Reaktion vollständig, bevor es sie erneut verarbeitet oder neue Eingaben wirksam werden. Nimmt jemand währenddessen den Topf von der Platte, kann der Adapter die neuen Bilddaten bis zum Abschluss der Integration puffern. Der neue Eindruck kann die aktuelle Vorstellung verdrängen, ohne die bereits erfolgten Lernschritte rückgängig zu machen.
 
-**Rückkopplung.** Wenn der intern angeregte Klang die Erinnerung an eine Begegnung weckt, greift das Netz seine eigene Reaktion erneut auf. Dafür nutzt es die durch die Integration bereits aktualisierte Struktur. Auch eine zunächst kaum beachtete Reaktion kann später über erhaltene Verbindungen wieder wirksam werden.
+**Rückkopplung.** Auch wenn der Topf nicht mehr auf der Platte steht, könnte sie noch heiß sein. Greift das Netz die Erwartung von Schmerz erneut auf, verarbeitet es seine eigene Reaktion mit der durch die Integration bereits aktualisierten Struktur. Das Kind kann nun auf den Gedanken kommen, die Herdplatte erst abkühlen zu lassen. Auch eine zunächst kaum beachtete Reaktion kann später über erhaltene Verbindungen wieder wirksam werden.
 
 ```mermaid
 flowchart TD
-    X["Gegenwärtige Aktivität, etwa Gesicht und erinnerte Stimme"] --> K["Mit Gewichten und Bias rekombinieren"]
+    X["Gegenwärtige Aktivität beim Anblick der Herdplatte"] --> C["Beim Kochen erhitzt die Platte das Wasser"]
+    X --> B["Beim Baden schmerzt zu heißes Wasser"]
+    C --> K["Mit Gewichten und Bias rekombinieren"]
+    B --> K
     K --> R["Neue interne Reaktion probabilistisch ziehen"]
-    R --> I["Koaktivität in Start und Reaktion sowie die gerichtete Folge integrieren"]
+    R --> H["Eine Berührung könnte wehtun"]
+    H --> I["Koaktivität in Start und Reaktion sowie die gerichtete Folge integrieren"]
     I --> U["Kontaktbildung prüfen und fälligen Abbau und Populationsumbau abschließen"]
     U --> A["Bei fälliger Ausgabe integrierte Reaktion auslesen"]
     A --> E["Danach fällige externe Bits einbringen"]
-    E -->|ein erhaltener Rückweg kann den Wortklang wieder aufgreifen| X
+    E --> F["Selektive Rückkopplung"]
+    F -->|Integrierte Reaktion erneut verarbeiten| X
+    F -.->|Erwartung von Schmerz| D["Das Kind kann daran denken, die Herdplatte abkühlen zu lassen"]
 ```
 
 ### Wann wäre eine eigene Reaktion subjektives Erleben?
@@ -672,7 +682,7 @@ Für die reine Signalübertragung genügt es, die ausgehenden Kanten gerade akti
 
 Die folgenden Eigenschaften sind **empirisch unbestätigte Hypothesen für dieses Netzwerk**. Bei jeder geht es um den Übergang von einer definierten Regel zu einer möglichen Leistung. Eine veränderte Verbindung ist messbar. Ob sie eine Erinnerung trägt, zeigt sich etwa daran, dass ein Teilreiz die frühere Erfahrung in einem neuen Zusammenhang wieder nutzbar macht. Bei subjektivem Erleben kommt eine philosophische Deutung hinzu.
 
-[Wahrnehmung und Gedächtnis](#wahrnehmung) · [Persönlichkeit und Aufmerksamkeit](#persoenlichkeit) · [Bewusstsein und Selbstbezug](#bewusstsein) · [Wille und Handlung](#wille) · [Wissen und Zeit](#wissen) · [Sprache und Kultur](#kultur) · [Eigenschaften des Gesamtsystems](#gesamtsystem)
+[Wahrnehmung und Gedächtnis](#wahrnehmung) · [Persönlichkeit und Aufmerksamkeit](#persoenlichkeit) · [Bewusstsein und Selbstbezug](#bewusstsein) · [Wille und Handlung](#wille) · [Wissen und Zeit](#wissen) · [Sprache und Kultur](#kultur) · [Eigenschaften des Gesamtsystems](#gesamtsystem) · [Informationskompression](#informationskompression)
 
 <a name="wahrnehmung"></a>
 
@@ -1013,6 +1023,30 @@ flowchart LR
 
 **Lebenslange individuelle Entwicklung.** Jede interne und externe Erfahrung kann die Bedingungen verändern, unter denen die nächste Erfahrung verarbeitet wird. Auch die vom Netzwerk selbst gewählten oder zufällig ausgelösten Handlungen verändern, welchen Reizen es später begegnet. Die Regeln gelten während der gesamten Betriebsdauer. Ob dabei zugleich neues Lernen und langfristiger Wissenserhalt gelingen, ist mit längerfristigen, wechselnden Aufgaben zu prüfen.
 
+<a name="informationskompression"></a>
+
+### 8.8 Informationskompression
+
+Das Kind im [Herdplattenbeispiel aus Kapitel 1](#intuition) hat vielleicht vergessen, welche Farbe der Topf hatte oder wann das Badewasser zu heiß war. Trotzdem kann es einschätzen, ob die Platte nach dem Kochen noch zu heiß zum Anfassen ist. Erfahrungen mit Herdplatten, heißem Wasser und anderen Wärmequellen könnten sich in einer gemeinsamen Erwartung verdichten.
+
+**Übermäßige Hitze → Schmerz und Verletzung**
+
+Der Pfeil bezeichnet eine mögliche Folge. Das Risiko hängt unter anderem von der Temperatur und der Dauer der Berührung ab.
+
+**Wie sich Erfahrungen verdichten könnten.** Unterschiedliche Erlebnisse können überlappende neuronale Aktivierungsmuster auslösen. Werden Hitze und erwarteter Schmerz wiederholt gemeinsam aktiv, kann die Hebbsche Lernregel bei der Integration dieselben Verbindungen stärken. So könnte ein Pfad in vielen Situationen dieselbe Erwartung wecken.
+
+Bei globaler Hemmung gilt für alle zu Taktbeginn vorhandenen Kanten derselbe Gewichtsabzug. Häufig genutzte Verbindungen können ihn durch wiederholte Verstärkung eher ausgleichen. Selten reaktivierte Kanten können an erregender Wirkung verlieren und bei negativem Gewicht hemmend wirken. Je negativer das Gewicht, desto wahrscheinlicher ist die Löschung bei einer Abbauprüfung. Auch zufällige Begleitmerkmale können sich festigen, denn die Regeln bewerten deren Bedeutung für die Aufgabe nicht.
+
+Nach der Grundhypothese von UHC ist **die neuronale Struktur selbst das Gedächtnis des Netzwerks**. Erfahrungen könnten sich verdichten, indem sich die Verschaltung $`M`$ und ihre Gewichte $`W`$ fortlaufend verändern. Dieselbe Struktur verarbeitet neue Eindrücke und eigene, bereits integrierte Reaktionen. Das Modell sieht dafür weder einen eigenen Kompressionsalgorithmus noch ein zusätzliches Modul oder einen separaten Speicher vor.
+
+**Funktionale Informationskompression** läge vor, wenn das Netz weniger Details rekonstruieren kann, aber den entscheidenden Zusammenhang weiterhin nutzt. Das Kind könnte heiße von abgekühlten Platten unterscheiden, ohne sich an die ursprünglichen Erlebnisse zu erinnern. Dieser [Wissenserhalt trotz Vergessens](#wahrnehmung) veranschaulicht *semantisches Gedächtnis*. Geht auch die Unterscheidung verloren, spricht das zunächst für bloßen Informationsverlust.
+
+**Abstraktion und Übertragung.** Ein gemeinsames Muster könnte mehrere Leistungen aus [Abschnitt 8.5](#wissen) unterstützen. *Abstraktion* hieße hier, den Zusammenhang zwischen Hitze und Schmerz an verschiedenen Gegenständen zu erkennen. Gruppiert das Kind diese Gegenstände nach der Gefahr bei Berührung, wäre das *Kategorienbildung*. Die Verbindung mit dem Wort „heiß“ und mit Handlungen wie dem Erwärmen oder Abkühlen von Speisen könnte die *Begriffsbildung* unterstützen. Erkennt es auch bei einem unbekannten Bügeleisen, wann eine Berührung gefährlich wäre, spräche das für *Generalisierung*.
+
+**Rekombination von Wissen.** Das Netz könnte abstrahierte Beziehungen neu verknüpfen, ohne ganze Erlebnisse zu rekonstruieren. Weiß das Kind, dass Metall Wärme gut leitet, könnte es daraus schließen, dass auch der Metallgriff eines heißen Topfs zu heiß zum Anfassen sein kann. Das wäre ein Beispiel für *logisches Schlussfolgern*. *Kreativität* könnte sich im ersten eigenen Entwurf eines doppelwandigen Bechers zeigen, dessen Luftschicht die Hände vor Hitze schützt. Die Tragfähigkeit des Schlusses, die Neuheit des Entwurfs und seine Eignung wären getrennt zu prüfen.
+
+Informationskompression bleibt eine **empirisch unbestätigte Emergenzhypothese**. Die mathematischen Regeln garantieren weder den Erhalt aufgabenrelevanter Beziehungen noch ihre Übertragung auf neue Situationen.
+
 <a name="pruefung"></a>
 
 ## 9. Offene Entscheidungen und experimentelle Prüfung
@@ -1115,6 +1149,7 @@ Für eine bereits vorhandene Kante A → B muss der Übergang $`10\to01`$ in bei
 | Unterstützt handlungsfreie Vorbereitung die spätere Wahl? | Bei gleichem Eingang und kontinuierlicher Auslesung prüfen, ob während neutraler Takte verschiedene erlernte Handlungsfolgen, erwartete Konsequenzen oder Wortfolgen intern erkennbar sind. In Vergleichsläufen einen dieser Pfade nur während der Vorbereitung unterbrechen. Eine spezifische Veränderung der späteren Wahl oder Äußerung wäre aussagekräftiger als längeres Schweigen. |
 | Kann sich ein Irrtum lösen? | Erst A → B, später verlässlich A → C erleben lassen. Vorhersagen und Verhalten auf zurückgehaltenen Beispielen prüfen. Eine Bedingung mit rein interner Wiederholung zeigt, wann Wiederverarbeitung Selbstbestätigung begünstigt. |
 | Überlebt Wissen den Verlust der Episode? | Die direkte Herdplatte-Schmerz-Verbindung in einem kontrollierten Vergleich entfernen. Danach auf bekannte und neue Wärmequellen testen. Einen Vergleich mit ebenfalls unterbrochenem Umweg über Hitze hinzufügen. So lässt sich lokaler Kantenverlust von funktionalem Wissensverlust trennen. |
+| Verdichtet das Netz Erfahrungen zu nutzbarem Wissen? | In einer Simulation viele Wärmequellen in heißem und abgekühltem Zustand zeigen. Farben und Orte unabhängig von der Temperatur variieren. Zunächst den Abruf einzelner Szenendetails und die Gefahrenerkennung prüfen. Nach weiteren Erfahrungen prüfen, welche episodenspezifischen Verbindungen verschwunden und welche Details noch abrufbar sind. An vertrauten und neuen Gegenständen Treffer bei Hitze und Fehlalarme nach dem Abkühlen getrennt messen. Für [Informationskompression](#informationskompression) spräche nachlassender Detailabruf bei erhaltener Unterscheidung. Den Transfer auf neue Gegenstände gesondert auswerten. Prüfen, ob eine kurze Störung desselben Pfades diese Leistung bei mehreren Wärmequellen stärker beeinträchtigt als eine gleich starke Störung außerhalb des Pfades. |
 | Entstehen Zeitverständnis, Schlussfolgern und Kreativität? | Neue Kombinationen bekannter Ereignisse, umgekehrte Reihenfolgen und veränderte Abstände anbieten. Anschließend bisher ungesehene Folgen vorhersagen oder Aufgaben mit neu kombinierten Lösungen bearbeiten lassen. Neuheit, Trefferrate und Eignung getrennt erfassen. |
 | Entstehen Persönlichkeit, Wille und Planung? | Kopien desselben Anfangsnetzes in verschiedenen Umwelten entwickeln lassen. In einer gemeinsamen Testsituation stabile Präferenzen prüfen. Einen gewohnten Weg blockieren und beobachten, ob das Netz alternative Handlungen zum selben Ziel findet. |
 | Können Netze Wissen sozial weitergeben? | Gleich initialisierte junge Netze in menschlicher, rein digitaler oder gemischter sozialer Umgebung entwickeln lassen. Signale und übertragene Fähigkeiten an neuen Aufgaben prüfen. Eine weitere Generation ohne ursprünglichen Lehrpartner trennt kurzfristige Nachahmung von fortbestehender Tradition. |
