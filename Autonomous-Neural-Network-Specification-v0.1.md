@@ -34,6 +34,36 @@ The network consists of a single type of neuron. Signals travel along directed c
 
 ## 1. The intuitive model
 
+```mermaid
+flowchart TD
+    E[External information] --> X[Current neural activity]
+    I[Internal information] --> X
+    X --> K[Recombination]
+    N[Neural structure / memory] --> K
+    K --> R[Response]
+    R --> G[Integration]
+    X -.->|Starting activity| G
+    G -->|Update| N
+    G -->|Feedback of retained response activity| I
+    G -->|Possible action| H[Action]
+    H --> U[Environment]
+    U --> E
+```
+
+The network's **current neural activity** $`X`$ can combine impressions from the environment and its own responses in a single state vector. “External” and “internal” refer only to the origin of the information. Neither separate variables nor distinct neuron types are needed.
+
+**The neural structure itself is the network's memory.** During **recombination**, active neurons transmit signals through weighted connections. Each neuron's incoming signals and its own excitability determine its probability of becoming active. The activity pattern sampled from these probabilities is the **response**.
+
+During **integration**, the network learns from this transition and can change its neural structure in the process. Once integration is complete, including all scheduled changes to connectivity and the neuron population, the adapter reads any outputs due and then writes valid input bits. Surviving neurons that the adapter leaves untouched retain their response bits for the next tick.
+
+**Feedback** occurs when the same network uses its updated structure to reprocess this retained activity. It requires no separate processing step, selection mechanism or additional algorithm. Retained activity alone cannot guarantee that its content will recur. That depends on the network's individual structure and stochastic activation dynamics.
+
+The integrated response can trigger an **action** that changes the environment and generates new external information. Internal feedback is possible even without action or new input.
+
+The arrows summarize these relationships. Section 5.3 specifies their exact order in the reference tick.
+
+The stove example shows how this cycle can give rise to an expectation. [Chapter 2](#transition) then describes in mathematical terms what persists from one tick to the next.
+
 The sight of a stove, the idea of heat and a response the network has just produced can all use the same neural pathways. The meaning of information depends on the associations formed over the course of individual development.
 
 **Recombination and response.** When the child sees a pot of boiling water on the stove, the idea of heat may link the child's experiences of cooking and bathing. Current activity interacts with learned connections to produce a new pattern of activity. This neural response may already include the expectation that touching the stove would hurt.
@@ -70,6 +100,8 @@ Experiments can observe activity, causal paths, learning and behavior. Whether t
 <a name="transition"></a>
 
 ## 2. The mathematical processing step
+
+What remains in the network when a child anticipates pain or a person feels afraid of a spider? How can a response the network has already integrated influence the next one? To explore these questions mathematically, we begin with a single processing step and the quantities that persist from one step to the next.
 
 ### What persists from one step to the next
 
@@ -212,6 +244,8 @@ In the same example, the directed outer product $`X_{t+1}^{\mathrm{int}}X_t^\top
 **Conditions for recognition.** Comparable observations of the same source must evoke sufficiently overlapping patterns or patterns that can be linked reliably. Stable field assignments and image features at fixed locations may help. Arbitrarily assigned hash codes could destroy all neighborhood relationships despite perfect bit transmission. The network integrates transitions into the same structure. Pattern completion and generalization can be tested without building in a separate recognition function.
 
 #### Strengthening existing contacts and global inhibition
+
+Section 9.2 compares three variants of the Hebbian rule. Variant A counts coactive pairs only at the start of each tick. The reference variant B also counts them in the internal response. Like B, the optional variant C counts all coactive pairs in the response, but at the start of the next tick it counts only newly coactive pairs.
 
 **Specified rule.** The simultaneous Hebbian rule includes the unaltered internal response before new input bits are written. This applies both to strengthening existing edges and to selecting eligible new contacts. The **synchronous reference implementation (variant B)** evaluates both snapshots in full. For an edge present at the start of the tick, it sums the following learning increments.
 
@@ -680,13 +714,17 @@ For signal transmission alone it suffices to sum the outgoing edges of currently
 
 ## 8. Potential emergent properties
 
+Past experiences shape the network's connections and influence how it responds to its environment. Its actions can in turn change what it perceives and learns next. What abilities might emerge from this interplay as the network develops?
+
 The following properties are **empirically unconfirmed hypotheses for this network**. Each concerns the link between a specified rule and a possible capability. A change to a connection is measurable. Evidence that it carries a memory might come from a partial cue making an earlier experience useful in a new context. Subjective experience also involves a philosophical interpretation.
 
-[Perception and memory](#perception) · [Personality and attention](#personality) · [Consciousness and self-reference](#consciousness) · [Volition and action](#volition) · [Knowledge and time](#knowledge) · [Language and culture](#culture) · [Properties of the whole system](#whole-system) · [Information compression](#information-compression)
+[Perception and memory](#perception) · [Personality and attention](#personality) · [Consciousness and self-reference](#consciousness) · [Volition and action](#volition) · [Knowledge and time](#knowledge) · [Language and culture](#culture) · [Properties of the whole system](#whole-system) · [Information compression](#information-compression) · [Sensory substitution and reorganization](#sensory-substitution)
 
 <a name="perception"></a>
 
 ### 8.1 Perception, meaning and memory
+
+Looking at a picture can bring back memories. Past experiences might also influence where we look first.
 
 **Perception.** When one observer first notices the façade and another the dog in the same picture, the image bits initially written are identical. Different return paths, weights and biases then alter where activity spreads. Earlier experiences with buildings or animals might thus shape individual perception. Gaze or action sequences could reveal the difference under comparable readout mappings, image data and current contexts.
 
@@ -733,6 +771,8 @@ The following properties are **empirically unconfirmed hypotheses for this netwo
 <a name="personality"></a>
 
 ### 8.2 Personality and the selection of thoughts
+
+Both viewers in [Section 8.1](#perception) might later remember the dog and the façade. Why might one keep thinking about the dog while the other dwells on the architecture?
 
 **Personality.** Environment, social interaction and internal recombination shape $`M`$, $`W`$ and $`B`$. A network inclined to explore may in turn seek different situations and gather different experiences. Through such loops, stable individual preferences could arise from initially identical basic structures. Meaningful differences would persist across repetitions and novel situations beyond short-term random fluctuations.
 
@@ -782,6 +822,8 @@ The following properties are **empirically unconfirmed hypotheses for this netwo
 
 ### 8.3 Conscious and unconscious processing
 
+The memory of the dog might stir up fear, which in turn could shape what the viewer thinks about next. When does the viewer also become aware of the fear itself? This distinction lies at the heart of the identity thesis in Chapter 1.
+
 **Consciousness and subjective experience.** Under the identity thesis, a minimal conscious episode consists in the network actually reprocessing the content of its own already integrated response through a causal path. In this way the nature of its own response becomes functionally accessible to the system. Feedback probability describes a frequency under comparable conditions. High probability alone does not constitute an episode. According to the thesis, an episode begins when the network actually takes up its own response again. A complex response sustained through extended feedback might constitute a more differentiated experience. Loop duration and structure could be measured. Its subjective quality remains open to an outside observer.
 
 **Unconscious processing and the subconscious.** For an individual episode the theory asks whether the integrated response is actually reprocessed. Even if it is not, a Hebbian trace and a bias change may influence a later choice. Low feedback probability increases the fraction of responses that are never revisited within the observation window. A rare feedback event that actually occurs still meets the theoretical definition of a minimally conscious episode. If a later experience connects the trace to stronger pathways, the earlier result may become an object of reprocessing for the first time. Experiments can test this functional change while subjective experience remains open.
@@ -807,6 +849,8 @@ The following properties are **empirically unconfirmed hypotheses for this netwo
 <a name="volition"></a>
 
 ### 8.4 Deciding, wanting and acting
+
+How the encounter unfolds depends in part on whether the person approaches the dog, stands still or steps back. If the network could link its own movement to what followed, that experience might guide its choice the next time it encounters a dog.
 
 **Spontaneous action.** Even in an inexperienced network, probabilistic activation may produce a readable pattern that moves an actuator or generates a sound. The environmental consequence provides an initial opportunity to learn. How often meaningful differences can be experienced depends on the technical mapping. A random movement impulse alone is no evidence of intention.
 
@@ -863,6 +907,8 @@ The following properties are **empirically unconfirmed hypotheses for this netwo
 <a name="knowledge"></a>
 
 ### 8.5 Knowledge, time and new insights
+
+A person stops walking. A moment later, the dog stops too. Did the dog react to the person, or did both hear the same sound? To infer the effects of its own actions from the order of events, the network might compare similar encounters under different conditions.
 
 **Understanding time and temporal orientation.** The Hebbian term for $`t`$ and $`t+1`$ can leave a directional trace in relationships. A memory may then be situated by typical predecessors, successors and accompanying circumstances. On this reading the present corresponds to the current pattern, the past to a reactivated trace and an imagined future to a recombined sequence. Order is easier to infer than duration. Distinguishing seconds from days may depend on intervening events or regularly recurring environmental stimuli. The simulation clock is not automatically available to the network as a time signal.
 
@@ -1047,6 +1093,26 @@ A fundamental hypothesis of UHC is that **the neural structure itself is the net
 
 The emergence of information compression remains an **empirically unconfirmed hypothesis**. The mathematical rules guarantee neither the retention of task-relevant relationships nor their transfer to new situations.
 
+<a name="sensory-substitution"></a>
+
+### 8.9 Spatial orientation after failure of the visual interface
+
+A network has learned to reach for a ringing alarm clock with a robotic arm. When a board blocks the way, the network uses the camera image to choose which side to reach around. Now the camera fails. The sound still gives the network a bearing on the clock. But how might it find the edge of the board?
+
+Without valid image data, the adapter writes neither zeros nor the last image to the camera addresses. Unless another channel writes there, each surviving neuron at those addresses carries its internal response bit into the next tick. A valid bit `0` makes the addressed neuron inactive at the start of that tick ([Section 7.4](#streams)).
+
+**Active sensorimotor exploration.** If the location of the edge is uncertain, the network might slide the hand along the board until contact ends. Proprioceptive feedback about joint positions and arm movements could then help it locate the hand and guide the next movement.
+
+**Sensory substitution.** The network might develop an alternative spatial representation by combining the direction of the sound with the position of the edge it feels. It could then withdraw the hand and guide it around the edge from a different starting position without tracing the entire board again. Hearing, touch and proprioception would then share part of the task previously performed through vision.
+
+**Compensatory learning.** At first the network might have to feel for the edge on every attempt. If similar exploratory movements repeatedly activate the same neurons together, the Hebbian rule can strengthen their connections. Over time, brief contact might suffice to adjust the reach to the position of the board. Evidence for compensatory learning would be a gradual improvement in avoiding the board compared with performance immediately after failure.
+
+**Functional neural reorganization.** The model has a single neuron type and assigns no neuron permanently to a sensory modality. Synaptic and structural plasticity allow connections to form, change in strength or disappear. This could shift a group's [acquired specialization](#specialization). Neurons that once mainly processed visual contours might now help track the hand's position as it explores by touch. The adapter's mapping of external data remains unchanged. Tactile signals could reach the group through internal connections without any automatic reassignment of camera addresses.
+
+**Functional fault tolerance following sensory interface failure.** Existing pathways might preserve some spatial abilities, while learning might restore others. Reliably reaching the clock again would illustrate functional compensation for the loss of vision without restoring sight. The camera would still supply no image, so a change in the clock's color alone would go unnoticed.
+
+All five capabilities remain **empirically unconfirmed hypotheses about emergence**. The [comparative experiment in Section 9.2](#camera-failure) could test whether they emerge under the existing rules.
+
 <a name="evaluation"></a>
 
 ## 9. Open decisions and experimental evaluation
@@ -1136,6 +1202,26 @@ For an existing edge A → B the transition $`10\to01`$ must yield the same dire
 
 **Decision criterion.** Prespecify how to recognize response B, the target hit rate, the tolerable false alarm rate and the number of learning episodes available. In independent test episodes present A alone and measure B in the immediately following internal response before any further write. Count B after a prespecified mismatched cue as a false alarm. Swap the roles of A and B in the reverse condition. The hypothesis gains support if the extra rule reliably reduces the number of learning episodes needed to reach the target hit rate across multiple random seeds while meeting the false alarm limit. Report runs that fail to reach the target separately and account for them in the analysis. Report uncertainty in paired differences and the hit rate after a delay. Also record time to first edge, directional weight difference, false associations, density, edge losses and computational cost. A control with a comparable number of randomly selected eligible new contacts tests how much the increase in density alone explains. An earlier contact without reliably better prediction at a tolerable false alarm rate does not support the benefit hypothesis.
 
+<a name="camera-failure"></a>
+
+#### Spatial orientation after camera failure
+
+**Baseline and failure.** As the network learns the [reaching task in Section 8.9](#sensory-substitution), vary the positions of the board and clock independently. Switch the open side without changing the sound. Does the hand move toward the visible opening before first contact?
+
+Test initially identical copies before failure, immediately afterward and after equal periods of exploration. Include unfamiliar layouts. Measure how far the hand travels and how often it reaches the clock within a fixed time limit. Count hard impacts against the board separately from light exploratory touches. In some trials, reposition the hand after it feels the edge. Can it take the detour without searching again?
+
+**Comparison conditions.** Keep the camera active in one run. Simulate failure by omitting only image data, keeping all adapter addresses fixed. Record losses of addressed neurons separately. Use valid all-zero frames as a technical control. Compare three copies after failure.
+
+- The first explores freely. Its movements influence subsequent tactile, acoustic and proprioceptive feedback.
+- The second receives a recording of the same feedback regardless of its movements.
+- The third also explores freely. Only in this copy do the weights, connectivity, biases, each neuron's running mean activity and the neuron population remain fixed during exploration. Neural activity itself continues to evolve.
+
+**Evaluation.** All three then control the arm without images and receive feedback from their own movements. Report performance retained immediately after failure separately from later gains. If the first copy reliably recovers some lost ability even in unfamiliar layouts and improves more than both controls, this would support compensatory learning through active exploration. How much of the gain disappears when tactile, acoustic or proprioceptive feedback is briefly withheld in separate tests?
+
+**Additional control.** At each measurement point, also test all three copies in brief, separate runs with plasticity suspended. Start from each copy's state at that point and hold the same quantities fixed as for the third copy during exploration. Activity and feedback continue. This isolates the performance attained so far from any further learning during the test. The regular trials with ongoing learning remain unchanged.
+
+**Internal reorganization.** Before failure, identify a group whose brief perturbation impairs the use of visible edges to guide the reach. Exclude neurons the adapter reads from or writes to. Before permanent failure, briefly withhold image data in a separate run. As the hand feels for the edge, compare reaching with and without a brief perturbation of the same group. Repeat this test on the same surviving neurons immediately after failure and again after exploration. If the effect on reaching increases more than in a comparison group of equal size and similar connectivity, this would suggest a change in the group's functional contribution. A measurable contribution to orientation by touch before failure would suggest an existing multimodal function. A subsequent increase could indicate that this function has grown stronger. A contribution first detected after exploration would suggest that the group has acquired a new role. Changes in connections and weights alone cannot establish a change in function.
+
 #### Experimental questions
 
 | Question | Experiment and informative observation |
@@ -1159,6 +1245,7 @@ For an existing edge A → B the transition $`10\to01`$ must yield the same dire
 | Does the encoding support generalization? | Use overlapping patterns A and B and variants with new features. Compare partial cue recall and transfer to untrained combinations with randomly permuted mappings at equal active bit fractions. Check whether identical IDs reach the same edges. |
 | Is temporal direction represented? | Compare A → B and B → A at equal frequencies and coactivity with temporally shuffled sequences. Measure successor prediction and asymmetric weight changes. Vary simultaneous and directed learning contributions separately. |
 | Do internal patterns and external impulses compete? | After evoking a familiar internal loop, present an independent stimulus. Vary intensity, fraction of addressed positions and duration. Measure persistence outside overwritten bits, recovery after release and transition to the new pattern separately. |
+| Can the network partially compensate for failure of the visual interface? | In the [camera failure experiment](#camera-failure), test which spatial abilities persist immediately, which return through active exploration and whether neurons previously used mainly for vision contribute to the recovered ability. |
 | What effects do continuous and multimodal data have? | Supply identical payload information with synchronized, offset, missing and continuously repeated frames. Measure cross-modal image ↔ sound recall, effects of new writes on the following transition and retention by modality. Compare valid all-zero frames with muting the channel. |
 | Does the network learn the consequences of its own actions? | In two environments the same movement produces different visible effects. Record preactivation of the respective effect, adaptation after changing the mapping and behavior when the action is technically blocked. Independently replaying identical outcomes controls for correlation alone. |
 | Do coordination and imitation emerge? | Demonstrate a new movement or sound sequence and provide only its observable consequences. Compare similarity, order and reproducibility in the network's output against spontaneous activity and a control group without demonstration. |

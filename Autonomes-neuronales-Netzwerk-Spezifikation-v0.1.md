@@ -34,6 +34,36 @@ Das Netzwerk besteht aus Neuronen eines einzigen Typs, die Signale über gericht
 
 ## 1. Das intuitive Modell
 
+```mermaid
+flowchart TD
+    E[Externe Information] --> X[Gegenwärtige neuronale Aktivität]
+    I[Interne Information] --> X
+    X --> K[Rekombination]
+    N[Neuronale Struktur / Gedächtnis] --> K
+    K --> R[Reaktion]
+    R --> G[Integration]
+    X -.->|Ausgangsaktivität| G
+    G -->|Aktualisierung| N
+    G -->|Rückkopplung erhaltener Reaktionsaktivität| I
+    G -->|Mögliche Handlung| H[Handlung]
+    H --> U[Umwelt]
+    U --> E
+```
+
+Die **gegenwärtige neuronale Aktivität** $`X`$ kann äußere Eindrücke und eigene Reaktionen in einem Zustandsvektor vereinen. „Extern“ und „intern“ bezeichnen nur die Herkunft der Information. Das Netz braucht dafür weder getrennte Variablen noch unterschiedliche Neuronentypen.
+
+**Die neuronale Struktur selbst ist das Gedächtnis des Netzwerks.** Bei der **Rekombination** geben aktive Neuronen ihre Signale über gewichtete Verbindungen weiter. Die eintreffenden Signale und die Erregbarkeit jedes Neurons bestimmen seine Aktivierungswahrscheinlichkeit. Das daraus gezogene Aktivitätsmuster bildet die **Reaktion**.
+
+Während der **Integration** lernt das Netz aus diesem Übergang und kann dadurch seine neuronale Struktur verändern. Erst nach vollständiger Integration einschließlich aller fälligen Änderungen an Verschaltung und Neuronenbestand liest der Adapter anstehende Ausgaben aus. Dann schreibt er gültige Eingabebits. Überlebende Neuronen, die er dabei nicht überschreibt, behalten ihr Reaktionsbit für den nächsten Takt.
+
+**Rückkopplung** entsteht, wenn dasselbe Netz die erhaltene Reaktionsaktivität mit seiner aktualisierten Struktur erneut verarbeitet. Dafür braucht es keinen eigenen Verarbeitungsschritt, keinen Selektionsmechanismus und keinen zusätzlichen Algorithmus. Erhaltene Aktivität allein garantiert keine Wiederkehr ihres Inhalts. Ob das Netz ihn erneut aufgreift, hängt von seiner individuellen Struktur und der stochastischen Aktivierungsdynamik ab.
+
+Die integrierte Reaktion kann eine **Handlung** auslösen, die die Umwelt verändert und neue externe Informationen erzeugt. Interne Rückkopplung ist auch ohne Handlung und ohne neue Eingaben möglich.
+
+Die Pfeile zeigen diese Zusammenhänge vereinfacht. Die genaue Reihenfolge im Referenztakt legt Abschnitt 5.3 fest.
+
+Das Beispiel der Herdplatte zeigt, wie in diesem Kreislauf eine Erwartung entstehen kann. [Kapitel 2](#uebergang) beschreibt anschließend mathematisch, was von einem Takt zum nächsten erhalten bleibt.
+
 Der Anblick einer Herdplatte, die Vorstellung von Hitze und die eigene eben entstandene Reaktion können dieselben neuronalen Wege nutzen. Welche Bedeutung eine Information erhält, hängt davon ab, womit sie über die individuelle Entwicklung verbunden wurde.
 
 **Rekombination und Reaktion.** Sieht das Kind einen Topf mit kochendem Wasser auf der Herdplatte, kann die Vorstellung von Hitze die Erfahrungen vom Kochen und Baden miteinander verbinden. Aus dem Zusammenspiel der gegenwärtigen Aktivität mit den erlernten Verbindungen entsteht ein neues Aktivitätsmuster. Diese neuronale Reaktion kann bereits die Erwartung enthalten, dass eine Berührung der Platte wehtun würde.
@@ -70,6 +100,8 @@ Im Experiment lassen sich Aktivität, Kausalwege, Lernen und Verhalten beobachte
 <a name="uebergang"></a>
 
 ## 2. Der mathematische Verarbeitungsschritt
+
+Was bleibt von der Erwartung eines Schmerzes oder der Angst vor einer Spinne innerhalb des Netzwerks erhalten? Wie kann eine bereits integrierte Reaktion die nächste beeinflussen? Um diese Fragen mathematisch zu beschreiben, betrachten wir zunächst einen einzelnen Verarbeitungsschritt und die Größen, die von einem Schritt zum nächsten fortbestehen.
 
 ### Was von einem Schritt zum nächsten erhalten bleibt
 
@@ -212,6 +244,8 @@ Das gerichtete äußere Produkt $`X_{t+1}^{\mathrm{int}}X_t^\top`$ im selben Bei
 **Voraussetzung der Wiedererkennbarkeit.** Die gleiche Quelle muss bei vergleichbaren Beobachtungen hinreichend überlappende oder verlässlich verknüpfbare Muster ansprechen. Eine stabile Feldbelegung und beispielsweise ortsfeste Bildmerkmale können dies unterstützen. Eine Kodierung durch beliebig zugeteilte Hashwerte könnte trotz korrekter Bitübertragung alle Nachbarschaften zerstören. Das Netz integriert die Übergänge in dieselbe Struktur. Ob daraus Mustervervollständigung und Generalisierung folgen, ist prüfbar, ohne eine gesonderte Wiedererkennungsfunktion einzubauen.
 
 #### Verstärkung bestehender Kontakte und globale Hemmung
+
+Abschnitt 9.2 vergleicht drei Varianten der Hebb-Regel. Variante A zählt gemeinsam aktive Paare nur zu Taktbeginn, die Referenzvariante B zusätzlich in der internen Reaktion. Die optionale Variante C erfasst die Reaktion wie B, zählt aber zu Beginn des jeweils nächsten Takts nur neu hinzugekommene Paare.
 
 **Festgelegt** ist, dass die gleichzeitige Hebb-Regel auch die unveränderte interne Reaktion erfasst, bevor neue Eingabebits geschrieben werden. Dies gilt für die Verstärkung bestehender Kanten und für die Auswahl zulässiger Neubildungen. Die **synchrone Referenzimplementierung (Variante B)** wertet beide Momentaufnahmen vollständig aus. Sie summiert für eine zu Taktbeginn bestehende Kante die folgenden Lernimpulse.
 
@@ -680,13 +714,17 @@ Für die reine Signalübertragung genügt es, die ausgehenden Kanten gerade akti
 
 ## 8. Potenziell emergente Eigenschaften
 
+Frühere Erfahrungen prägen die Verschaltung des Netzes und beeinflussen so, wie es auf seine Umwelt reagiert. Durch sein Handeln kann das Netz wiederum verändern, was es als Nächstes wahrnimmt und lernt. Welche Fähigkeiten könnten sich aus diesem Zusammenspiel im Laufe seiner Entwicklung ergeben?
+
 Die folgenden Eigenschaften sind **empirisch unbestätigte Hypothesen für dieses Netzwerk**. Bei jeder geht es um den Übergang von einer definierten Regel zu einer möglichen Leistung. Eine veränderte Verbindung ist messbar. Ob sie eine Erinnerung trägt, zeigt sich etwa daran, dass ein Teilreiz die frühere Erfahrung in einem neuen Zusammenhang wieder nutzbar macht. Bei subjektivem Erleben kommt eine philosophische Deutung hinzu.
 
-[Wahrnehmung und Gedächtnis](#wahrnehmung) · [Persönlichkeit und Aufmerksamkeit](#persoenlichkeit) · [Bewusstsein und Selbstbezug](#bewusstsein) · [Wille und Handlung](#wille) · [Wissen und Zeit](#wissen) · [Sprache und Kultur](#kultur) · [Eigenschaften des Gesamtsystems](#gesamtsystem) · [Informationskompression](#informationskompression)
+[Wahrnehmung und Gedächtnis](#wahrnehmung) · [Persönlichkeit und Aufmerksamkeit](#persoenlichkeit) · [Bewusstsein und Selbstbezug](#bewusstsein) · [Wille und Handlung](#wille) · [Wissen und Zeit](#wissen) · [Sprache und Kultur](#kultur) · [Eigenschaften des Gesamtsystems](#gesamtsystem) · [Informationskompression](#informationskompression) · [Sensorische Substitution und Reorganisation](#sensorische-substitution)
 
 <a name="wahrnehmung"></a>
 
 ### 8.1 Wahrnehmung, Bedeutung und Gedächtnis
+
+Beim Betrachten eines Bildes können Erinnerungen wach werden. Umgekehrt könnten frühere Erfahrungen schon mitbestimmen, wohin der Blick zuerst fällt.
 
 **Wahrnehmung.** Wenn ein Beobachter zuerst die Fassade und ein anderer zuerst den Hund im selben Bild aufgreift, sind die geschriebenen Bildbits zunächst identisch. Erst die unterschiedlichen Rückwege, Gewichte und Biaswerte verändern, wohin sich die Aktivität ausbreitet. Frühere Erfahrungen mit Gebäuden oder Tieren könnten so eine individuelle Wahrnehmung prägen. Prüfbar wäre der Unterschied an Blick- oder Handlungsfolgen, wenn Auslesezuordnung, Bilddaten und momentaner Kontext vergleichbar sind.
 
@@ -733,6 +771,8 @@ Die folgenden Eigenschaften sind **empirisch unbestätigte Hypothesen für diese
 <a name="persoenlichkeit"></a>
 
 ### 8.2 Persönlichkeit und Auswahl der Gedanken
+
+Beide Betrachter aus [Abschnitt 8.1](#wahrnehmung) könnten sich später an den Hund und die Fassade erinnern. Warum kehren die Gedanken des einen immer wieder zu dem Tier zurück, während den anderen die Architektur beschäftigt?
 
 **Persönlichkeit.** Umwelt, soziale Interaktionen und interne Rekombination prägen $`M`$, $`W`$ und $`B`$. Ein Netz, das gern erkundet, könnte dadurch wiederum andere Situationen aufsuchen und andere Erfahrungen sammeln. Über solche Schleifen könnten aus anfänglich gleichen Grundstrukturen stabile individuelle Präferenzen entstehen. Aussagekräftig wären Unterschiede, die über Wiederholungen und neue Situationen hinweg bestehen und über kurzfristige Zufallsschwankungen hinausgehen.
 
@@ -782,6 +822,8 @@ Die folgenden Eigenschaften sind **empirisch unbestätigte Hypothesen für diese
 
 ### 8.3 Bewusste und unbewusste Verarbeitung
 
+Die Erinnerung an den Hund könnte Angst wecken, die den nächsten Gedanken des Betrachters lenkt. Wann nimmt er dabei auch seine eigene Angst wahr? An dieser Unterscheidung setzt die Identitätsthese aus Kapitel 1 an.
+
 **Bewusstsein und subjektives Erleben.** Nach der Identitätsthese besteht eine minimale bewusste Episode darin, dass das Netzwerk seine eigene, bereits integrierte Reaktion inhaltlich und kausal erneut verarbeitet. Dadurch wird dem System die Art seiner eigenen Reaktion funktional zugänglich. Die Rückkopplungswahrscheinlichkeit beschreibt eine Häufigkeit unter vergleichbaren Bedingungen. Eine hohe Wahrscheinlichkeit allein ist noch keine Episode. Eine einzelne Episode beginnt nach der These in dem Moment, in dem das Netz die eigene Reaktion tatsächlich aufgreift. Eine komplexe, lange rückgekoppelte Reaktion könnte ein differenzierteres Erleben darstellen. Messbar wären Dauer und Aufbau der Schleife. Ihre subjektive Qualität bleibt von außen offen.
 
 **Unbewusste Verarbeitung und Unterbewusstsein.** Für eine einzelne Episode zählt gemäß der Theorie, ob die bereits integrierte Reaktion tatsächlich erneut verarbeitet wird. Bleibt dies aus, können Hebb-Spur und Biasänderung trotzdem eine spätere Wahl beeinflussen. Geringe Rückkopplungswahrscheinlichkeit erhöht den Anteil von Reaktionen ohne erneute Verarbeitung im betrachteten Zeitfenster. Eine seltene, tatsächlich erfolgte Rückkopplung erfüllt hingegen die theoretische Definition einer minimal bewussten Episode. Verbindet eine spätere Erfahrung die Spur mit stärkeren Pfaden, kann das damalige Ergebnis erstmals zum Gegenstand erneuter Verarbeitung werden. Experimente können diesen Funktionswechsel prüfen, während das subjektive Erleben offenbleibt.
@@ -807,6 +849,8 @@ Die folgenden Eigenschaften sind **empirisch unbestätigte Hypothesen für diese
 <a name="wille"></a>
 
 ### 8.4 Entscheiden, Wollen und Handeln
+
+Ob jemand auf den Hund zugeht, stehen bleibt oder zurückweicht, verändert den Verlauf der Begegnung. Könnte das Netz die eigene Bewegung mit ihren Folgen verknüpfen, hätte es bei der nächsten Begegnung bereits einen Anhaltspunkt für seine Entscheidung.
 
 **Spontane Handlung.** Schon bei einem unerfahrenen Netz kann eine probabilistische Aktivierung ein auslesbares Muster ergeben, das einen Aktor bewegt oder einen Laut auslöst. Die Folge in der Umwelt liefert eine erste Gelegenheit zum Lernen. Wie häufig sinnvolle Unterschiede erfahrbar werden, hängt von der technischen Zuordnung ab. Ein zufälliger Bewegungsimpuls belegt noch keine Absicht.
 
@@ -863,6 +907,8 @@ Die folgenden Eigenschaften sind **empirisch unbestätigte Hypothesen für diese
 <a name="wissen"></a>
 
 ### 8.5 Wissen, Zeit und neue Einsichten
+
+Ein Mensch bleibt stehen, kurz darauf auch der Hund. Hat der Hund auf den Menschen reagiert, oder haben beide dasselbe Geräusch gehört? Um aus der zeitlichen Abfolge auf die Wirkung des eigenen Handelns zu schließen, könnte das Netz ähnliche Begegnungen unter verschiedenen Bedingungen miteinander vergleichen.
 
 **Zeitverständnis und zeitliche Orientierung.** Der Hebb-Term für $`t`$ und $`t+1`$ kann eine Richtung in den Beziehungen hinterlassen. Eine Erinnerung lässt sich dann durch typische Vorgänger, Nachfolger und begleitende Umstände einordnen. In dieser Lesart entspricht die Gegenwart dem aktuellen Muster, die Vergangenheit einer reaktivierten Spur und eine vorgestellte Zukunft einer rekombinierten Folge. Reihenfolge ist leichter ableitbar als Dauer. Ob das Netz Sekunden und Tage auseinanderhalten kann, hängt etwa von Zwischenereignissen oder regelmäßig wiederkehrenden Umweltreizen ab. Der Simulationstakt ist dem Netz nicht automatisch als Uhrzeit bekannt.
 
@@ -1047,6 +1093,26 @@ Nach der Grundhypothese von UHC ist **die neuronale Struktur selbst das Gedächt
 
 Informationskompression bleibt eine **empirisch unbestätigte Emergenzhypothese**. Die mathematischen Regeln garantieren weder den Erhalt aufgabenrelevanter Beziehungen noch ihre Übertragung auf neue Situationen.
 
+<a name="sensorische-substitution"></a>
+
+### 8.9 Räumliche Orientierung nach Ausfall der visuellen Schnittstelle
+
+Ein Netz hat gelernt, mit einem Roboterarm nach einem klingelnden Wecker zu greifen. Steht ein Brett im Weg, zeigt das Kamerabild, auf welcher Seite die Hand vorbeikommt. Nun fällt die Kamera aus. Das Klingeln verrät weiterhin die Richtung zum Wecker. Doch wie findet das Netz die Kante des Bretts?
+
+Fehlen gültige Bilddaten, schreibt der Adapter weder Nullen noch das letzte Bild an die Kameraadressen. Sofern kein anderer Kanal dort schreibt, behält jedes überlebende Neuron an diesen Adressen sein internes Reaktionsbit für den nächsten Takt. Bei einem gültigen Bit `0` ist das adressierte Neuron zu Beginn dieses Takts inaktiv ([Abschnitt 7.4](#datenstroeme)).
+
+**Aktive sensorisch-motorische Erkundung.** Ist die Lage der Kante unklar, könnte das Netz die Hand am Brett entlanggleiten lassen, bis der Kontakt abbricht. Aus propriozeptiven Rückmeldungen über Gelenkstellungen und Armbewegungen könnte es dann die Position der Hand erschließen und die nächste Bewegung daran ausrichten.
+
+**Sensorische Substitution.** Verknüpft das Netz die Richtung des Klingelns mit der ertasteten Lage der Kante, könnte eine alternative räumliche Repräsentation entstehen. Das Netz könnte die Hand zurückziehen und sie von einer anderen Ausgangsposition aus um die Kante führen, ohne das Brett erneut vollständig abzutasten. Gehör, Tastsinn und Propriozeption hätten damit gemeinsam einen Teil der visuellen Aufgabe übernommen.
+
+**Kompensatorisches Lernen.** Anfangs müsste das Netz die Kante vielleicht jedes Mal neu suchen. Sind bei ähnlichen Tastbewegungen wiederholt dieselben Neuronen gemeinsam aktiv, kann die Hebbsche Lernregel ihre Verbindungen stärken. Mit der Zeit könnte eine kurze Berührung genügen, um den Griff an die Lage des Bretts anzupassen. Für kompensatorisches Lernen spräche, wenn das Netz dem Brett mit zunehmender Erfahrung besser ausweicht als unmittelbar nach dem Ausfall.
+
+**Funktionale neuronale Reorganisation.** Das Modell kennt nur einen Neuronentyp und bindet kein Neuron dauerhaft an eine Sinnesmodalität. Durch synaptische und strukturelle Plastizität können neue Kontakte entstehen, sich Gewichte ändern und alte Verbindungen wegfallen. So könnte sich die [erworbene Spezialisierung](#spezialisierung) einer Gruppe verschieben. Neuronen, die bisher vor allem Bildkonturen verarbeiteten, könnten nun helfen, beim Tasten die Position der Hand zu bestimmen. Die Zuordnung externer Daten durch den Adapter bleibt dabei unverändert. Tastsignale könnten die Gruppe über interne Verbindungen erreichen, ohne dass dafür eine automatische Neuzuweisung der Kameraadressen nötig wäre.
+
+**Funktionale Fehlertoleranz bei Ausfall sensorischer Schnittstellen.** Ein Teil der räumlichen Fähigkeiten könnte über bestehende Wege erhalten bleiben, ein weiterer durch Lernen zurückkehren. Das Netz könnte den Wecker wieder zuverlässig greifen und so den Sehverlust bei dieser Aufgabe kompensieren, ohne das Sehvermögen wiederzuerlangen. Da die Kamera weiterhin kein Bild liefert, bliebe ein bloßer Farbwechsel des Weckers unbemerkt.
+
+Alle fünf Fähigkeiten bleiben **empirisch unbestätigte Emergenzhypothesen**. Der [Vergleichsversuch in Abschnitt 9.2](#kameraausfall) könnte zeigen, ob sie unter den bestehenden Regeln entstehen.
+
 <a name="pruefung"></a>
 
 ## 9. Offene Entscheidungen und experimentelle Prüfung
@@ -1136,6 +1202,26 @@ Für eine bereits vorhandene Kante A → B muss der Übergang $`10\to01`$ in bei
 
 **Entscheidungskriterium.** Vorab festlegen, woran die Reaktion B erkennbar ist, welche Trefferquote erreicht werden soll, welche Fehlalarmrate tolerierbar ist und wie viele Lernepisoden zur Verfügung stehen. In unabhängigen Prüfepisoden nur A vorgeben und B in der unmittelbar folgenden internen Reaktion vor jedem weiteren Schreibzugriff messen. Als Fehlalarm zählt das Auftreten von B nach einem vorab festgelegten unpassenden Hinweis. In der umgekehrten Versuchsbedingung die Rollen von A und B vertauschen. Die Hypothese wird gestützt, wenn die Zusatzregel über mehrere Zufallsstarts verlässlich weniger Lernepisoden bis zur Zielquote bei eingehaltener Fehlalarmgrenze benötigt. Läufe ohne Zielerreichung gesondert ausweisen und in der Auswertung berücksichtigen. Die Unsicherheit der gepaarten Unterschiede und die Trefferquote nach einer Pause berichten. Zusätzlich Zeit bis zur ersten Kante, Gewichtsdifferenz der Richtungen, Fehlassoziationen, Dichte, Kantenverluste und Rechenaufwand erfassen. Eine Kontrolle mit vergleichbarer Zahl zufällig gewählter zulässiger Neukontakte prüft, wie viel allein die höhere Dichte erklärt. Ein früherer Kontakt ohne verlässlich bessere Vorhersage bei tolerierbarer Fehlalarmrate stützt die Nutzenhypothese nicht.
 
+<a name="kameraausfall"></a>
+
+#### Räumliche Orientierung nach Kameraausfall
+
+**Ausgangslage und Ausfall.** Während das Netz die [Greifaufgabe aus Abschnitt 8.9](#sensorische-substitution) erlernt, wechseln Brett und Wecker unabhängig voneinander die Position. Bei gleichem Klingeln die freie Seite wechseln. Steuert die Hand schon vor dem ersten Kontakt auf die sichtbare Öffnung zu?
+
+Anfangs identische Kopien vor dem Ausfall, unmittelbar danach und nach gleich langer Erkundung prüfen. Wie weit bewegt sich die Hand und wie oft erreicht sie den Wecker innerhalb einer festen Frist? Auch unbekannte Anordnungen einbeziehen. Harte Stöße gegen das Brett und leichte Tastkontakte getrennt zählen. In einzelnen Versuchen die Hand nach dem Ertasten der Kante versetzen. Gelingt der Umweg ohne erneute Suche?
+
+**Vergleichsbedingungen.** In einem Lauf bleibt die Kamera aktiv. Für den Ausfall nur die Bilddaten weglassen und alle Adapteradressen beibehalten. Verluste adressierter Neuronen gesondert erfassen. Gültige Nullrahmen dienen als eigene technische Kontrolle. Nach dem Ausfall drei Kopien vergleichen.
+
+- Die erste erkundet selbst. Ihre Bewegungen beeinflussen die nächsten Tast-, Schall- und Lagesignale.
+- Die zweite erhält dieselben Signale als Aufzeichnung, unabhängig von ihren Bewegungen.
+- Die dritte erkundet ebenfalls selbst. Nur bei ihr bleiben während der Erkundung Gewichte, Verschaltung, Bias, gleitende Aktivitätsmittel der einzelnen Neuronen und Neuronenbestand konstant. Die neuronale Aktivität selbst entwickelt sich weiter.
+
+**Auswertung.** Danach steuern alle drei Kopien den Arm ohne Bilddaten und erhalten Rückmeldungen zu ihren eigenen Bewegungen. Die Leistung direkt nach dem Ausfall getrennt vom späteren Zugewinn ausweisen. Für kompensatorisches Lernen durch aktive Erkundung spräche, wenn die erste Kopie auch bei neuen Anordnungen verlässlich einen Teil des Verlusts aufholt und sich stärker verbessert als beide Kontrollen. Wie viel vom Zugewinn geht verloren, wenn in getrennten Tests Tast-, Schall- oder Lagesignale kurz ausbleiben?
+
+**Ergänzende Kontrollprüfung.** Zu jedem Messzeitpunkt alle drei Kopien zusätzlich in kurzen, getrennten Prüfläufen mit ausgesetzter Plastizität testen. Dazu vom jeweiligen Zustand aus dieselben Größen konstant halten wie bei der dritten Kopie während der Erkundung. Aktivität und Rückmeldungen laufen weiter. So lässt sich die bis dahin erworbene Leistung ohne weiteres Lernen messen. In den regulären Prüfläufen bleibt das Lernen aktiv.
+
+**Interne Reorganisation.** Vor dem Ausfall eine Gruppe suchen, deren kurze Störung die Orientierung an sichtbaren Kanten beeinträchtigt. Vom Adapter ausgelesene oder beschriebene Neuronen ausschließen. Schon vor dem dauerhaften Ausfall in einem getrennten Lauf die Bilddaten kurz aussetzen. Beim Ertasten der Kante den Griff mit und ohne kurze Störung derselben Gruppe vergleichen. Diesen Test unmittelbar nach dem Ausfall und nach der Erkundung mit denselben überlebenden Neuronen wiederholen. Nimmt der Einfluss der Störung auf den Griff stärker zu als bei einer gleich großen, ähnlich vernetzten Vergleichsgruppe, spräche das für einen veränderten funktionalen Beitrag. Ein schon vor dem Ausfall messbarer Beitrag zur taktilen Orientierung spräche für eine bestehende multimodale Funktion. Nimmt dieser Beitrag zu, könnte sich die Funktion verstärkt haben. Ein erst nach der Erkundung nachweisbarer Beitrag wäre ein Hinweis auf eine neu erworbene Beteiligung. Änderungen der Kontakte und Gewichte allein belegen keinen Funktionswandel.
+
 #### Versuchsfragen
 
 | Fragestellung | Versuch und aussagekräftige Beobachtung |
@@ -1159,6 +1245,7 @@ Für eine bereits vorhandene Kante A → B muss der Übergang $`10\to01`$ in bei
 | Unterstützt die Kodierung Generalisierung? | Überlappende Muster A und B sowie Varianten mit neuen Merkmalen verwenden. Teilmusterabruf und Übertragung auf untrainierte Kombinationen gegen zufällig permutierte Zuordnungen mit gleichem Bitanteil prüfen. Feststellen, ob gleiche IDs dieselben Kanten treffen. |
 | Bildet sich die zeitliche Richtung ab? | A → B und B → A bei gleicher Häufigkeit und Koaktivität gegen zeitlich gemischte Folgen vergleichen. Vorhersage des Nachfolgers und asymmetrische Gewichtsänderungen messen. Gleichzeitigen und gerichteten Lernanteil einzeln variieren. |
 | Konkurrieren innere Muster und äußere Impulse? | Nach dem Anregen eines bekannten inneren Kreises einen unabhängigen Reiz darbieten. Stärke, Anteil adressierter Positionen und Dauer variieren. Persistenz außerhalb überschriebener Bits, Erholung nach Freigabe und Wechsel zum neuen Muster getrennt messen. |
+| Kann das Netz den Ausfall der visuellen Schnittstelle teilweise kompensieren? | Im [Versuch zum Kameraausfall](#kameraausfall) prüfen, welche räumlichen Fähigkeiten sofort erhalten bleiben, welche durch eigene Erkundung zurückkehren und ob zuvor überwiegend visuell genutzte Neuronen zur neuen Leistung beitragen. |
 | Was bewirken kontinuierliche und multimodale Daten? | Identische Nutzinformation mit synchronen, versetzten, fehlenden und dauernd wiederholten Rahmen einspeisen. Querabruf Bild ↔ Laut, Einfluss der neuen Schreibbits auf den nachfolgenden Übergang und Lernerhalt getrennt nach Modalität messen. Gültige Nullrahmen mit Stummschalten des Kanals vergleichen. |
 | Lernt das Netz Folgen eigener Handlungen? | In zwei Umgebungen löst dieselbe Bewegung verschiedene sichtbare Folgen aus. Voraktivierung der jeweiligen Folge, Anpassung nach Änderung der Zuordnung und Verhalten bei technisch blockierter Aktion erfassen. Unabhängig abgespielte identische Folgen kontrollieren reine Korrelation. |
 | Entstehen Koordination und Nachahmung? | Eine neue Bewegungs- oder Lautfolge vorführen und nur ihre beobachtbaren Folgen darbieten. Ähnlichkeit, zeitliche Reihenfolge und Wiederholbarkeit im eigenen Ausgang gegen spontane Aktivität und eine Kontrollgruppe ohne Vorführung vergleichen. |
