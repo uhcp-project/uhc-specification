@@ -6,8 +6,8 @@ export const md = new MarkdownIt();
 const escape = md.utils.escapeHtml;
 const output = "dist";
 const languages = {
-  en: { file: "index.html", home: "Project overview", contents: "Contents", top: "Back to top", skip: "Skip to specification" },
-  de: { file: "de.html", home: "Projektübersicht", contents: "Inhalt", top: "Nach oben", skip: "Zur Spezifikation" },
+  en: { home: "Project overview", contents: "Contents", top: "Back to top", skip: "Skip to specification" },
+  de: { home: "Projektübersicht", contents: "Inhalt", top: "Nach oben", skip: "Zur Spezifikation" },
 };
 
 md.renderer.rules.table_open = () => '<div class="table-wrap" tabindex="0"><table>\n';
@@ -46,12 +46,12 @@ function prepareSections(tokens) {
   return chapters;
 }
 
-function renderPage({ source, lang, name, section, extraStyles }) {
+function renderPage({ page, pages, env, name, section, extraStyles }) {
+  const { source, files, raw } = page;
+  const { lang } = env;
   const labels = languages[lang];
-  const env = { lang, diagram: 0 };
-  const input = readFileSync(`../${source}`, "utf8")
+  const input = raw
     .replace(/^\uFEFF/, "")
-    .replace(/\r\n?/g, "\n")
     .replace(/^<!-- SPDX-License-Identifier: [\w.-]+ -->$/gm, "")
     .replace(/\$`([^`\n]+)`\$/g, (_, formula) => `$${formula}$`);
 
@@ -71,9 +71,32 @@ function renderPage({ source, lang, name, section, extraStyles }) {
   const toc = chapters.map(({ id, text }) =>
     `<li><a href="#${escape(id)}">${escape(text)}</a></li>`
   ).join("\n");
+  // Keep the relative Markdown links in downloads and use HTML on Pages.
+  const destinations = new Map(pages.map(other => [other.source, other.files[lang]]));
+  for (const token of tokens) {
+    for (const child of token.children ?? []) {
+      if (child.type !== "link_open") continue;
+      const [path, fragment] = child.attrGet("href").split("#");
+      if (!path.endsWith(".md")) continue;
+      if (!destinations.has(path)) throw new Error(`Unknown document ${path} in ${source}`);
+      child.attrSet("href", destinations.get(path) + (fragment ? `#${fragment}` : ""));
+    }
+  }
+  const related = pages.filter(other => other !== page).map(other =>
+    `<li><a href="${other.files[lang]}">${escape(other.title)}</a></li>`
+  ).join("\n");
   const article = md.renderer.render(tokens, md.options, env);
-  const languageLinks = Object.entries(languages).map(([code, page]) =>
-    `<a lang="${code}" hreflang="${code}" href="${page.file}"${code === lang ? ' aria-current="page"' : ""}>${code === "en" ? "English" : "Deutsch"}</a>`
+  // Preserve inbound links to chapters now published on separate pages.
+  const moved = {};
+  if (page === pages[0]) {
+    for (const other of pages.slice(1)) {
+      for (const [, id] of other.raw.matchAll(/^<a name="([\w.-]+)"><\/a>$/gm)) {
+        moved[id] = other.files[lang];
+      }
+    }
+  }
+  const languageLinks = Object.keys(languages).map(code =>
+    `<a lang="${code}" hreflang="${code}" href="${files[code]}"${code === lang ? ' aria-current="page"' : ""}>${code === "en" ? "English" : "Deutsch"}</a>`
   ).join("\n");
   const html = `<!doctype html>
 <html lang="${lang}">
@@ -82,8 +105,8 @@ function renderPage({ source, lang, name, section, extraStyles }) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#000000">
   <title>${escape(title)} | UHCP</title>
-  <link rel="alternate" hreflang="en" href="index.html">
-  <link rel="alternate" hreflang="de" href="de.html">
+  <link rel="alternate" hreflang="en" href="${files.en}">
+  <link rel="alternate" hreflang="de" href="${files.de}">
   <link rel="icon" type="image/png" href="assets/uhcp-logo.png">
   ${extraStyles ? `<link rel="stylesheet" href="${extraStyles}">` : ""}
   <link rel="stylesheet" href="styles.css">
@@ -100,7 +123,7 @@ function renderPage({ source, lang, name, section, extraStyles }) {
   <main>
     <details class="contents" open>
       <summary>${labels.contents}</summary>
-      <nav aria-label="${labels.contents}"><ul>${toc}</ul></nav>
+      <nav aria-label="${labels.contents}"><ul>${toc}</ul><ul>${related}</ul></nav>
       <a class="top-link" href="#top">${labels.top}</a>
     </details>
     <article id="specification" tabindex="-1">
@@ -115,6 +138,9 @@ function renderPage({ source, lang, name, section, extraStyles }) {
     <a href="#top">${labels.top}</a>
   </footer>
   <script>
+    const moved = ${JSON.stringify(moved)};
+    const target = location.hash.slice(1);
+    if (Object.hasOwn(moved, target)) location.replace(moved[target] + location.search + location.hash);
     const contents = document.querySelector(".contents");
     const narrow = matchMedia("(max-width: 62rem)");
     function fitContents() {
@@ -129,9 +155,9 @@ function renderPage({ source, lang, name, section, extraStyles }) {
   for (const [, target] of html.matchAll(/href="#([^"]+)"/g)) {
     if (!html.includes(`id="${target}"`)) throw new Error(`Broken fragment #${target} in ${source}`);
   }
-  writeFileSync(`${output}/${labels.file}`, html);
+  writeFileSync(`${output}/${files[lang]}`, html);
   copyFileSync(`../${source}`, `${output}/${source}`);
-  console.log(`${source} → ${labels.file} (${sections.length} chapters)`);
+  console.log(`${source} → ${files[lang]} (${sections.length} chapters)`);
 }
 
 export function build({ sources, name, section, extraStyles }) {
@@ -141,6 +167,21 @@ export function build({ sources, name, section, extraStyles }) {
   }
   cpSync("../LICENSES", `${output}/LICENSES`, { recursive: true });
   for (const lang of Object.keys(languages)) {
-    renderPage({ source: sources[lang], lang, name, section, extraStyles });
+    const pages = sources.map(item => {
+      const source = item[lang];
+      const raw = readFileSync(`../${source}`, "utf8").replace(/\r\n?/g, "\n");
+      const title = raw.split("\n", 1)[0].split(" – ")[1];
+      return { source, files: item.files, raw, title };
+    });
+    // Number diagrams continuously so companion documents cannot overwrite earlier figures.
+    const env = { lang, diagram: 0 };
+    for (const page of pages) renderPage({ page, pages, env, name, section, extraStyles });
+    for (const page of pages) {
+      const html = readFileSync(`${output}/${page.files[lang]}`, "utf8");
+      for (const [, file, id] of html.matchAll(/href="([\w.-]+\.html)#([\w.-]+)"/g)) {
+        const linked = readFileSync(`${output}/${file}`, "utf8");
+        if (!linked.includes(`id="${id}"`)) throw new Error(`Broken link ${file}#${id} in ${page.source}`);
+      }
+    }
   }
 }

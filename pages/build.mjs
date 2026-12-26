@@ -11,12 +11,26 @@ function latest(prefix) {
   if (!file) throw new Error(`Missing source file matching ${prefix}*.md`);
   return file;
 }
-const sources = {
-  en: latest("Autonomous-Neural-Network-Specification-v"),
-  de: latest("Autonomes-neuronales-Netzwerk-Spezifikation-v"),
-};
-if (sources.en.split("-v").at(-1) !== sources.de.split("-v").at(-1)) {
-  throw new Error("The latest English and German UHC specification versions must match.");
+const sources = [
+  {
+    en: latest("Autonomous-Neural-Network-Specification-v"),
+    de: latest("Autonomes-neuronales-Netzwerk-Spezifikation-v"),
+    files: { en: "index.html", de: "de.html" },
+  },
+  {
+    en: latest("Potential-Emergent-Properties-v"),
+    de: latest("Potenziell-emergente-Eigenschaften-v"),
+    files: { en: "emergence.html", de: "emergence-de.html" },
+  },
+  {
+    en: latest("Experimental-Framework-v"),
+    de: latest("Experimenteller-Rahmen-v"),
+    files: { en: "experiments.html", de: "experiments-de.html" },
+  },
+];
+const versions = sources.flatMap(({ en, de }) => [en, de].map(file => file.split("-v").at(-1)));
+if (new Set(versions).size !== 1) {
+  throw new Error("All three UHC documents must have matching versions in English and German.");
 }
 
 md.use(katex, { mathFence: true, throwOnError: true, trust: false });
