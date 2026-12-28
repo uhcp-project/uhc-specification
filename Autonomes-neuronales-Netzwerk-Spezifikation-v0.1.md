@@ -20,6 +20,8 @@ Das Modell fragt, wie solche unterschiedlichen Verläufe aus demselben Vorgang e
 
 Das Netzwerk besteht aus Neuronen eines einzigen Typs, die Signale über gerichtete Verbindungen weitergeben. Es verarbeitet fortlaufend Informationen und lernt dabei auch aus seinen eigenen Reaktionen. Jede interne Reaktion wird zunächst vollständig integriert. Erst nach der Integration kann der Adapter – die Schnittstelle zur Umwelt – die Reaktion auslesen und anschließend neue Signale an ausgewählte Neuronen weitergeben. So könnte schon die Erwartung von Schmerz die neuronale Struktur verändern, selbst wenn das Kind die Hand nicht bewegt.
 
+Dasselbe Netzwerk kann in fünf [Betriebsmodi](#betriebsmodi) arbeiten. In allen fünf erzeugt es eigene Reaktionen und kann sie über den Adapter ausgeben. In den vier **plastischen Modi** lernt es während der Verarbeitung. Ob Neuronen entstehen oder absterben können, lässt sich dabei getrennt einstellen. Im **nichtplastischen Modus** verarbeitet es neue Eindrücke und eigene Reaktionen mit der bereits erworbenen Struktur, ohne sie weiter zu verändern. Sofern nicht anders angegeben, beziehen sich die Regeln und Diagramme auf den vollständig plastischen Modus.
+
 **Inhalt**
 
 - [1 · Intuition und Bewusstseinsthese](#intuition) · [2 · Der mathematische Verarbeitungsschritt](#uebergang) · [3 · Neuron und Verschaltung](#verschaltung)
@@ -94,6 +96,8 @@ flowchart TD
 Ein Mensch sieht eine Spinne und reagiert mit Angst. Sobald er die eigene Angst wahrnimmt, kann er sie mit einer weiteren Beobachtung in Beziehung setzen, etwa mit der schützenden Glasscheibe zwischen ihm und der Spinne. Diese Neubewertung kann die nächste Reaktion verändern. Damit hat sich der Gegenstand der Verarbeitung verschoben. Zuerst war es die Spinne, dann die eigene Reaktion auf sie.
 
 Die **philosophische Identitätsthese** lautet, dass das subjektive Erleben der Angst *in der erneuten Verarbeitung der eigenen, bereits integrierten Reaktion besteht*. Damit erübrigt sich innerhalb der Theorie ein innerer Beobachter, dem das Ergebnis zusätzlich gezeigt werden müsste. Auch das Empfinden, eine Entscheidung bewusst herbeigeführt zu haben, wäre ein solcher Vorgang mit Folgen für spätere Entscheidungen. Bereits eine einzelne tatsächliche Rückkopplung könnte in dieser Lesart minimales Erleben sein. Reichweite, Dauer und Verschachtelung könnten verschiedene Ausprägungen erklären. Ein Schwellenwert für Bewusstsein wurde nicht festgelegt.
+
+**Subjektives Erleben und Lernen.** Könnte das Netz seine Angst angesichts der schützenden Glasscheibe auch dann neu bewerten, wenn sich seine Gewichte, seine Verschaltung und seine Erregbarkeit nicht ändern? Nach der Identitätsthese wäre entscheidend, dass es den Inhalt seiner eigenen Reaktion tatsächlich erneut aufgreift und diese Reaktion den weiteren Verlauf kausal mitbestimmt. Das wäre auch im nichtplastischen Modus möglich. Beim Lernen hinterlässt die Verarbeitung eine Spur in der Verschaltung, den Gewichten oder der Erregbarkeit der Neuronen. Eine neue Lernspur wäre für das Erleben dieser Angst weder erforderlich noch hinreichend.
 
 Im Experiment lassen sich Aktivität, Kausalwege, Lernen und Verhalten beobachten. Ob sich ein Vorgang für das System nach etwas anfühlt, bleibt von außen offen. Die These verbindet eine Frage rekurrenter Ansätze (wie ein Signal erneut wirksam wird) mit Fragen höherstufiger und selbstmodellbezogener Ansätze (wie das System die eigene Reaktion und seine Rolle darin repräsentiert). Wahrnehmen, Erinnern, Denken, Entscheiden und Handeln wären damit unterschiedliche Verläufe desselben Prozesses.
 
@@ -532,6 +536,51 @@ Bei geringer Aktivität werden Gewichtsabsenkungen wahrscheinlicher. Solange die
 8. **Erneut verarbeiten.** Mit $`Z_{t+1}=W_{t+1}X_{t+1}+B_{t+1}`$ beginnt der folgende Übergang. Alle wirksamen Bits zählen zur Rekombination, zur netzweiten Aktivität und als mögliche Sender für das gerichtete Lernen. Alle zu Beginn gemeinsam aktiven Paare stehen für den nächsten gleichzeitigen Lernbeitrag zur Verfügung.
 
 Die Referenz erfasst die Lerngelegenheiten jeder neu gezogenen Reaktion vor dem nächsten externen Schreiben. Die konkreten Lernraten, die Intervalle der Lösch-, Populations- und Hemmungsprüfungen, die Ausleseraten und eine mögliche asynchrone Umsetzung bleiben offen. Auch bei anderer zeitlicher Organisation muss die intern gezogene Reaktion vor dem nächsten externen Schreiben vollständig in die Integration eingehen.
+
+<a name="betriebsmodi"></a>
+
+### 5.4 Fünf Betriebsmodi desselben Netzwerks
+
+**Festgelegt.** Alle fünf Modi verwenden denselben neuronalen Kern und dieselben sechs Zustandsgrößen. Der Modus ist eine technische Einstellung für das gesamte Netz. Er lässt sich an jeder Taktgrenze vor der nächsten Rekombination wechseln und bleibt während des Takts fest. Er bestimmt ausschließlich, welche plastischen Veränderungen zulässig sind. Im vollständig plastischen Modus gilt der Ablauf aus Abschnitt 5.3 unverändert.
+
+**Verarbeitung in allen fünf Modi.** Alle vorgesehenen Lese- und Schreibzugriffe des Adapters bleiben in jedem Modus möglich. Auch ohne neue Eingangsdaten kann das Netz eigene Reaktionen erzeugen und erhaltene Reaktionsaktivität erneut verarbeiten. Über funktionsfähige Ausgabekanäle kann es Bewegungen auslösen, Sprache ausgeben oder andere Signale senden. Ein Häkchen (✓) kennzeichnet eine freigegebene Funktion, ein Strich (–) eine ausgesetzte. Eine freigegebene Funktion muss nicht in jedem Takt zu einem Ereignis führen.
+
+| Funktion | Vollständig plastisch | Fester Neuronenbestand | Nur Wachstum | Nur Abbau | Nichtplastisch |
+|---|---|---|---|---|---|
+| Rekombination | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Stochastische Reaktionserzeugung | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Interne Rückkopplung | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Adaptereingabe | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Adapterausgabe | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Handlungsauslösung | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Hebbsches Lernen | ✓ | ✓ | ✓ | ✓ | – |
+| Globale Gewichtsabsenkung | ✓ | ✓ | ✓ | ✓ | – |
+| Aktivitätsmittel und Bias anpassen | ✓ | ✓ | ✓ | ✓ | – |
+| Verbindungen bilden und abbauen | ✓ | ✓ | ✓ | ✓ | – |
+| Neurogenese | ✓ | – | ✓ | – | – |
+| Absterben von Neuronen | ✓ | – | – | ✓ | – |
+
+**Vier plastische Modi.** Bei aktiver Plastizität lassen sich Neurogenese und Absterben unabhängig voneinander ein- und ausschalten. „Nur Wachstum“ und „Nur Abbau“ beziehen sich allein auf den Neuronenbestand. In allen vier Modi können Verbindungen entstehen, sich verstärken, schwächer werden oder verschwinden. Auch bei festem Bestand kann sich ein isoliertes Neuron durch erneute gemeinsame Aktivität mit anderen Neuronen verbinden, sofern der Kontakt zulässig ist.
+
+In Schritt 5 entfällt jeweils die ausgeschaltete Prüfung. Ohne Neurogenese gilt $`G_t=0`$, ohne Absterben $`L_t=0`$. Wo die Wahrscheinlichkeiten definiert sind, entspricht das für diesen Takt $`p_{\max}^{G}=0`$ bzw. $`p_{\max}^{L}=0`$. Die eingestellten Parameter bleiben für das Wiedereinschalten erhalten. Bei ausgeschalteter Plastizität ruhen beide Prozesse unabhängig von ihrer Einstellung.
+
+**Nichtplastischer Modus.** Von den sechs neuronalen Zustandsgrößen kann sich nur die Aktivität $`X`$ ändern. Für jeden nichtplastischen Takt gilt
+
+```math
+\begin{aligned}
+W_{t+1}&=W_t, & M_{t+1}&=M_t,\\
+B_{t+1}&=B_t, & \bar X_{t+1}&=\bar X_t,\\
+N_{t+1}&=N_t.
+\end{aligned}
+```
+
+Rekombination und stochastische Aktivierung laufen wie in den Schritten 1 und 2 weiter. Vorhandene erregende und hemmende Kanten wirken mit ihren bisherigen Gewichten. Die plastischen Änderungen der Schritte 3 bis 5 entfallen. Die Gewichte werden weder durch Hebb-Beiträge erhöht noch durch globale Hemmung abgesenkt. Aktivitätsmittel und Bias bleiben konstant. Kontaktbildung, Kantenlöschung, Neurogenese und das Absterben von Neuronen sind ausgesetzt.
+
+**Integration und Rückkopplung.** In allen fünf Modi liegt die vollständige interne Reaktion $`X_{t+1}^{\mathrm{int}}`$ vor, bevor der Adapter die Neuronen ausliest oder beschreibt. Die Integration umfasst alle im jeweiligen Modus fälligen Änderungen. Im nichtplastischen Modus ist sie daher mit der vollständigen Ziehung der Reaktionsbits abgeschlossen. Dabei entsteht keine neue Lernspur. Für den Adapter gilt in allen Modi die Reihenfolge der Schritte 6 bis 8. Er liest fällige Ausgaben an den zugeordneten, überlebenden Neuronen aus, bevor er gültige Eingabebits schreibt. Überlebende Neuronen ohne Schreibzugriff behalten ihr Reaktionsbit. Ohne Schreibzugriff gilt im nichtplastischen Modus $`X_{t+1}=X_{t+1}^{\mathrm{int}}`$. Das Netz kann die erhaltene Aktivität erneut verarbeiten und weiterhin handeln.
+
+Eine gültige neutrale Ausgabe löst keinen neuen Befehl aus (Abschnitt 7.3). Fällt ein adressiertes Neuron aus, gilt die Ausfallregel des Adapters (Abschnitt 7.5). Ist der Bestand leer, kann das Netz keine neuronale Reaktion erzeugen (Abschnitt 5.1).
+
+**Moduswechsel.** Beim Umschalten bleiben alle sechs Größen erhalten. Ausgesetzte Lernschritte und Strukturprüfungen werden nicht nachgeholt. Eine noch aktive Vorstellung kann nach dem Wechsel in einen der vier plastischen Modi bereits im ersten plastischen Takt zum Lernen beitragen. In der Referenzvariante B zählen alle am Start gemeinsam aktiven Paare. Für die optionale Variante C gilt weiterhin der [Vergleich aus Abschnitt 4.4](#koaktivitaetsfilter) mit der unmittelbar vorangegangenen internen Reaktion. Der Wechsel ist kein initialer Start. Ein unverändert übernommenes Paar erhält in C daher keinen eigenen Startbeitrag. Eine erneute gemeinsame Aktivierung in der frisch gezogenen Reaktion zählt in beiden Varianten.
 
 <a name="rueckkopplung"></a>
 

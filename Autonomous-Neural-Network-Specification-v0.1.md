@@ -20,6 +20,8 @@ The model asks how these different outcomes could arise from the same process of
 
 The network consists of a single type of neuron. Signals travel along directed connections. As the network continuously processes information, it also learns from its own responses. Each internal response is fully integrated. Only after integration can the adapter – the network's interface with its environment – read out the response and then pass new signals to selected neurons. The expectation of pain alone could thus change the neural structure even if the child never moves their hand.
 
+The same network can operate in five [modes](#operating-modes). In all five it generates its own responses and can convey them through the adapter. In the four **plastic modes** it learns as it processes information. Neuron formation and neuronal death can each be enabled independently. In **non-plastic mode** it uses the structure it has already acquired to process new impressions and its own responses without changing that structure further. Unless otherwise stated, the rules and diagrams describe fully plastic mode.
+
 **Contents**
 
 - [1 · Intuition and the consciousness thesis](#intuition) · [2 · The mathematical processing step](#transition) · [3 · Neurons and connectivity](#connectivity)
@@ -94,6 +96,8 @@ flowchart TD
 A person sees a spider and responds with fear. On noticing their fear, they can relate it to another observation, such as the protective pane of glass between them and the spider. This reappraisal may change the next response. The object of processing has shifted from the spider to the person's own reaction to it.
 
 The **philosophical identity thesis** holds that the subjective experience of fear *consists in reprocessing one's own already integrated response*. The theory thus has no need for an inner observer to whom the result must be presented. The feeling of having consciously brought about a decision would itself be such a process, with consequences for later decisions. On this account a single actual feedback event could constitute minimal experience. Scope, duration and nesting might explain different forms of experience. No threshold for consciousness has been specified.
+
+**Subjective experience and learning.** Could the network reassess its fear in light of the protective pane of glass even if its weights, connectivity and excitability remained unchanged? Under the identity thesis, what matters is that the network actually revisits the content of its own response and that this response causally shapes what follows. This could also occur in non-plastic mode. In learning, processing leaves a trace in connectivity, weights or neuronal excitability. A new learning trace would be neither necessary nor sufficient for the subjective experience of this fear.
 
 Experiments can observe activity, causal paths, learning and behavior. Whether there is something it feels like for the system remains an open question from the outside. The thesis connects a question from recurrent approaches, how a signal takes effect again, with questions from higher-order and self-model approaches about how a system represents its own response and its role in it. Perceiving, remembering, thinking, deciding and acting would be different courses of the same process.
 
@@ -532,6 +536,51 @@ Low activity makes weight reductions more likely. While affected edges survive, 
 8. **Process again.** The following transition begins with $`Z_{t+1}=W_{t+1}X_{t+1}+B_{t+1}`$. All effective bits contribute to recombination, network-wide activity and potential senders for directed learning. All pairs active together at the start are available for the next simultaneous learning contribution.
 
 The reference implementation captures the learning opportunities of every freshly sampled response before the next external write. Specific learning rates, intervals for deletion, population and inhibition checks, readout rates and a possible asynchronous implementation remain open. Other schedules must also fully integrate the internally sampled response before the next external write.
+
+<a name="operating-modes"></a>
+
+### 5.4 Five operating modes of the same network
+
+**Specified rule.** All five modes use the same neural core and the same six state variables. The mode is a technical setting for the entire network. It can change at any tick boundary before the next recombination and remains fixed throughout the tick. It determines only which plastic changes are permitted. In fully plastic mode the procedure in Section 5.3 applies unchanged.
+
+**Processing in all five modes.** All scheduled adapter reads and writes remain available in every mode. Even without new input, the network can generate its own responses and reprocess retained response activity. It can use functioning output channels to initiate movements, produce speech or send other signals. A check mark (✓) indicates an enabled function and a dash (–) a suspended one. An enabled function need not produce an event on every tick.
+
+| Function | Fully plastic | Fixed neuron population | Growth only | Loss only | Non-plastic |
+|---|---|---|---|---|---|
+| Recombination | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Stochastic response generation | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Internal feedback | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Adapter input | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Adapter output | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Action initiation | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Hebbian learning | ✓ | ✓ | ✓ | ✓ | – |
+| Global weight decrement | ✓ | ✓ | ✓ | ✓ | – |
+| Update activity averages and biases | ✓ | ✓ | ✓ | ✓ | – |
+| Form and remove connections | ✓ | ✓ | ✓ | ✓ | – |
+| Neurogenesis | ✓ | – | ✓ | – | – |
+| Neuronal death | ✓ | – | – | ✓ | – |
+
+**Four plastic modes.** With plasticity enabled, neurogenesis and neuronal death can be switched on or off independently. “Growth only” and “loss only” refer solely to the neuron population. In all four modes connections can form, strengthen, weaken or disappear. Even with a fixed population, an isolated neuron can reconnect with other neurons through renewed coactivation wherever the contact is permitted.
+
+Step 5 skips each disabled check. With neurogenesis disabled, $`G_t=0`$. With neuronal death disabled, $`L_t=0`$. Where the probabilities are defined, this is equivalent to using $`p_{\max}^{G}=0`$ or $`p_{\max}^{L}=0`$, respectively, for that tick. The configured parameters are retained for reactivation. Disabling plasticity suspends both processes regardless of their individual settings.
+
+**Non-plastic mode.** Of the six neural state variables, only activity $`X`$ can change. On each non-plastic tick,
+
+```math
+\begin{aligned}
+W_{t+1}&=W_t, & M_{t+1}&=M_t,\\
+B_{t+1}&=B_t, & \bar X_{t+1}&=\bar X_t,\\
+N_{t+1}&=N_t.
+\end{aligned}
+```
+
+Recombination and stochastic activation continue as in steps 1 and 2. Existing excitatory and inhibitory edges act with their current weights. The plastic changes in steps 3 through 5 are suspended. Neither Hebbian strengthening nor the global weight decrement applies. Activity averages and biases remain fixed. Contact formation, edge deletion, neurogenesis and neuronal death are suspended.
+
+**Integration and feedback.** In all five modes the complete internal response $`X_{t+1}^{\mathrm{int}}`$ is available before the adapter reads from or writes to the neurons. Integration includes all changes due in the selected mode. In non-plastic mode it is therefore complete once all response bits have been sampled. This leaves no new learning trace. In every mode the adapter follows the order in steps 6 through 8. It reads any outputs due from the assigned surviving neurons before writing valid input bits. Surviving neurons that receive no write retain their response bits. In non-plastic mode, if no write occurs, $`X_{t+1}=X_{t+1}^{\mathrm{int}}`$. The network can reprocess the retained activity and continue to act.
+
+A valid neutral output issues no new command (Section 7.3). If an addressed neuron is lost, the adapter's failure rule applies (Section 7.5). If the population is empty, the network cannot generate a neural response (Section 5.1).
+
+**Switching modes.** All six quantities retain their values at the switch. Skipped learning steps and structural checks are never applied retroactively. On switching to any of the four plastic modes, a representation that is still active can contribute to learning on the first plastic tick. Reference variant B counts all pairs active together at the start. Optional variant C still uses the [comparison in Section 4.4](#coactivity-filter) with the immediately preceding internal response. The switch is not an initial start. A pair carried over unchanged therefore makes no separate starting contribution in C. Both variants count fresh coactivation in the newly sampled response.
 
 <a name="feedback"></a>
 

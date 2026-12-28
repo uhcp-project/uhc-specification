@@ -14,7 +14,7 @@
 
 **Can a neural network forget an experience and still use what it learned?** A child may forget touching a hot stove yet still recognize the danger. Even a child who has never touched one could draw the same conclusion by linking two observations. A stove heats water, and bathwater that is too hot hurts.
 
-Universal Human Cognition (UHC) explores the hypothesis that **the neural structure itself is the network's memory**. Past experience shapes the connections and weights that the network uses to process new inputs. The network fully integrates each internal response before it can process that response again.
+Universal Human Cognition (UHC) explores the hypothesis that **the neural structure itself is the network's memory**. Past experience shapes the connections and weights that the network uses to process new inputs. The network fully integrates each internal response before it can process that response again. The same network can also process new information, revisit its own responses and generate outputs without further learning.
 
 **Recombination → Response → Integration → Selective feedback**
 
